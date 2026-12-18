@@ -1,23 +1,830 @@
-<!doctype html><n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CYLO MATH AI</title>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1d">
+<meta name="description" content="CYLO MATH AI — Learn, explore and solve mathematics.">
+<title>CYLO MATH AI — Every Problem Has a Path</title>
+
 <style>
-:root{--bg:#090d20;--panel:#121a35;--line:#29365d;--text:#f4f6ff;--muted:#aab5d6;--violet:#9a7bff;--cyan:#55d8ed;--green:#63e6ad}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#27205a,transparent 42%),#090d20;color:var(--text);font:16px system-ui,Arial}header,main{max-width:1050px;margin:auto;padding:22px}.logo{font-size:24px;font-weight:900}.logo span{color:var(--cyan)}.hero{text-align:center;margin:35px 0}.hero h1{font-size:clamp(34px,6vw,58px);margin:10px}.hero em{font-style:normal;color:var(--cyan)}.muted,.hint{color:var(--muted);line-height:1.6}.box{background:linear-gradient(150deg,#151e3b,#10172e);border:1px solid var(--line);border-radius:22px;padding:22px}.tabs,.row,.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab,.chip,.btn{border:1px solid var(--line);background:#182344;color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:700}.tab.active,.primary{background:linear-gradient(100deg,#795ce5,#4c9dd8);border:0}.q{width:100%;min-height:120px;background:#0b132a;border:1px solid #34436d;border-radius:14px;padding:15px;color:white;font:16px system-ui}.chip{font-size:12px;border-radius:30px;padding:7px 11px}.result{display:none;margin-top:20px;padding:18px;border:1px solid #34436d;border-radius:15px;background:#0b142c}.result.show{display:block}.answer{font-size:23px;color:var(--green);font-weight:850;white-space:pre-wrap}.steps{white-space:pre-wrap;color:#d2daf2;line-height:1.7}.preview{display:none;max-width:100%;max-height:260px;margin-top:14px;border-radius:12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.tile{padding:15px;background:#111a34;border:1px solid var(--line);border-radius:14px}.tile small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}@media(max-width:650px){.tiles{grid-template-columns:1fr 1fr}.box{padding:15px}}
-</style></head><body>
-<header><div class="logo">✦ CYLO <span>MATH AI</span></div></header><main>
-<section class="hero"><div style="color:#55d8ed;letter-spacing:2px;font-size:11px">LEARN • EXPLORE • SOLVE</div><h1>Every problem has a <em>path.</em></h1><p class="muted">From school mathematics to advanced university topics. Type a problem or upload a photo.</p></section>
-<section class="box"><div class="tabs"><button class="tab active" data-mode="general">General</button><button class="tab" data-mode="algebra">Algebra</button><button class="tab" data-mode="calculus">Calculus</button><button class="tab" data-mode="matrix">Matrices</button><button class="tab" data-mode="trig">Trigonometry</button><button class="tab" data-mode="iit">IIT / Engineering</button></div>
-<label>Write your math problem</label><textarea id="question" class="q" placeholder="Example: Solve 2*x + 5 = 15&#10;Or: integrate x^2*sin(x) with respect to x"></textarea>
-<div class="chips" style="margin-top:10px"><button class="chip" data-q="Solve 2*x + 5 = 15">Linear equation</button><button class="chip" data-q="integrate x^2*sin(x) with respect to x">Integration</button><button class="chip" data-q="differentiate x^3 + 2*x^2 - 5*x">Differentiation</button><button class="chip" data-q="limit (sin(x))/x as x approaches 0">Limit</button><button class="chip" data-q="eigenvalues of [[2,1],[1,2]]">Eigenvalues</button></div>
-<p class="muted">Or solve from a photo</p><div class="row"><label class="btn" for="camera">📷 Take photo</label><input hidden id="camera" type="file" accept="image/*" capture="environment"><label class="btn" for="gallery">🖼️ Upload image</label><input hidden id="gallery" type="file" accept="image/*"></div><img id="preview" class="preview" alt="Math question preview"><div id="status" class="hint"></div>
-<div class="row" style="margin-top:15px"><button class="btn primary" id="solve">Solve with CYLO →</button><button class="btn" id="clear">Clear</button></div><div class="hint">Photo OCR may misread handwritten symbols. Check the extracted question before trusting the result.</div><div id="result" class="result" aria-live="polite"></div></section>
-<section class="tiles"><div class="tile"><b>📐 School Math</b><br><small>Arithmetic, algebra, geometry and mensuration.</small></div><div class="tile"><b>📈 Advanced Math</b><br><small>Calculus, limits, series, vectors and complex numbers.</small></div><div class="tile"><b>🎓 IIT & Engineering</b><br><small>Linear algebra, ODE, Laplace, Fourier and numerical methods.</small></div></section>
-<p class="muted" style="font-size:12px;text-align:center">A symbolic math engine handles supported operations. Advanced word problems, proofs and diagrams may need additional AI services. Always verify important results.</p>
-</main><footer>CYLO MATH AI · Built to make mathematics easier to explore</footer>
+:root{
+--bg:#080d1d;
+--panel:#111a31;
+--line:#263858;
+--text:#f4f7ff;
+--muted:#a6b4d0;
+--violet:#9c7bff;
+--cyan:#55dff0;
+--mint:#72f0c2;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 12% -5%,#34236d88,transparent 38%),
+radial-gradient(ellipse at 95% 20%,#07516a44,transparent 32%),
+var(--bg);
+color:var(--text);
+font:15px/1.6 system-ui,sans-serif;
+}
+
+button,textarea{font:inherit}
+button{cursor:pointer}
+
+.shell{
+width:min(1120px,calc(100% - 36px));
+margin:auto;
+}
+
+.topbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:22px 0;
+border-bottom:1px solid #ffffff12;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+text-decoration:none;
+color:var(--text);
+}
+
+.brandmark{
+width:44px;
+height:44px;
+display:grid;
+place-items:center;
+border:1px solid #8c7cff70;
+border-radius:15px;
+background:linear-gradient(145deg,#8d68ff30,#38d7e52a);
+}
+
+.brandmark svg{width:30px;height:30px}
+
+.brandname{
+font-size:19px;
+font-weight:900;
+letter-spacing:.7px;
+}
+
+.brandname span{color:var(--cyan)}
+
+.brandtag{
+font-size:10px;
+letter-spacing:2px;
+color:var(--muted);
+}
+
+.top-actions{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.status-pill{
+border:1px solid #58e6bd45;
+background:#58e6bd12;
+color:#8af0cd;
+border-radius:99px;
+padding:7px 12px;
+font-size:11px;
+font-weight:800;
+}
+
+.theme-btn{
+width:38px;
+height:38px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#ffffff08;
+color:var(--text);
+font-size:17px;
+}
+
+.hero{
+text-align:center;
+padding:62px 0 34px;
+}
+
+.eyebrow{
+display:inline-flex;
+border:1px solid #8c7cff55;
+background:#8c7cff12;
+border-radius:99px;
+padding:7px 13px;
+color:#c8baff;
+font-size:11px;
+font-weight:800;
+letter-spacing:1.6px;
+}
+
+h1{
+font-size:clamp(36px,6vw,66px);
+line-height:1.06;
+margin:20px 0 14px;
+font-weight:900;
+}
+
+.gradient{
+background:linear-gradient(95deg,#b49aff,#5de1f1,#8af0c9);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:660px;
+margin:auto;
+color:var(--muted);
+font-size:16px;
+}
+
+.hero-note{
+margin-top:22px;
+color:#8293b4;
+font-size:12px;
+}
+
+.workspace{
+display:grid;
+grid-template-columns:minmax(0,1fr) 270px;
+gap:18px;
+align-items:start;
+}
+
+.solver-card,.side-card,.tile{
+background:linear-gradient(150deg,#15213bdf,#0d172cfa);
+border:1px solid var(--line);
+border-radius:23px;
+box-shadow:0 24px 70px #0006;
+}
+
+.solver-card{padding:23px}
+
+.card-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-bottom:18px;
+}
+
+.card-head h2{font-size:18px;margin:0}
+
+.secure-note{
+font-size:11px;
+color:#91a3c5;
+}
+
+.tabs{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding-bottom:8px;
+margin-bottom:17px;
+}
+
+.tab,.chip,.btn{
+border:1px solid var(--line);
+background:#172440;
+color:var(--text);
+border-radius:12px;
+padding:10px 14px;
+font-weight:750;
+white-space:nowrap;
+transition:.2s;
+}
+
+.tab{font-size:12px}
+
+.tab:hover,.chip:hover,.btn:hover{
+border-color:#7d8fff;
+transform:translateY(-1px);
+}
+
+.tab.active{
+background:linear-gradient(105deg,#795be6,#258fac);
+border-color:transparent;
+}
+
+.field-label{
+display:block;
+font-weight:800;
+margin-bottom:9px;
+}
+
+.q{
+width:100%;
+min-height:142px;
+resize:vertical;
+background:#081226;
+border:1px solid #344a70;
+border-radius:15px;
+padding:16px;
+color:var(--text);
+outline:none;
+line-height:1.6;
+}
+
+.q:focus{border-color:#8f7aff}
+
+.q::placeholder{color:#7384a5}
+
+.examples{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0 20px;
+}
+
+.chip{
+font-size:11px;
+padding:7px 11px;
+border-radius:99px;
+background:#ffffff07;
+color:#b9c7e2;
+}
+
+.subhead{
+font-size:13px;
+font-weight:800;
+margin:4px 0 10px;
+}
+
+.upload-row,.action-row{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.upload-btn{
+display:inline-flex;
+align-items:center;
+gap:8px;
+border:1px dashed #6478a4;
+background:#ffffff06;
+border-radius:12px;
+padding:11px 14px;
+color:#dce7ff;
+font-size:12px;
+font-weight:750;
+cursor:pointer;
+}
+
+.preview{
+display:none;
+max-width:100%;
+max-height:250px;
+margin-top:13px;
+border-radius:14px;
+border:1px solid var(--line);
+}
+
+.hint{
+color:var(--muted);
+font-size:11px;
+margin-top:9px;
+}
+
+.action-row{margin-top:18px}
+
+.primary{
+background:linear-gradient(100deg,#825cf0,#21a8c2);
+border:0;
+padding:12px 19px;
+}
+
+.secondary{background:#ffffff08}
+
+.btn:disabled{
+opacity:.6;
+cursor:wait;
+}
+
+.result{
+display:none;
+margin-top:20px;
+padding:18px;
+border:1px solid #3e6a77;
+border-radius:16px;
+background:linear-gradient(140deg,#0b2630,#0c172b);
+}
+
+.result.show{display:block}
+
+.result h3{margin:0 0 10px;font-size:15px}
+
+.answer{
+font-size:23px;
+color:var(--mint);
+font-weight:900;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+.steps{
+white-space:pre-wrap;
+color:#d4def1;
+line-height:1.8;
+margin-top:10px;
+overflow-wrap:anywhere;
+}
+
+.side-card{padding:18px}
+
+.side-title{
+font-size:13px;
+font-weight:900;
+margin:0 0 13px;
+}
+
+.feature{
+display:flex;
+gap:11px;
+padding:12px 0;
+border-bottom:1px solid #ffffff12;
+}
+
+.feature:last-child{border:0}
+
+.feature-icon{
+width:34px;
+height:34px;
+display:grid;
+place-items:center;
+border-radius:11px;
+background:#8b75ff1d;
+font-size:17px;
+}
+
+.feature b{display:block;font-size:12px}
+
+.feature small{
+display:block;
+color:var(--muted);
+font-size:10px;
+margin-top:2px;
+}
+
+.side-tip{
+margin-top:15px;
+padding:13px;
+border:1px solid #55dff02b;
+background:#55dff00b;
+border-radius:14px;
+color:#b9c8e3;
+font-size:11px;
+}
+
+.tiles{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+margin:19px 0;
+}
+
+.tile{padding:17px}
+
+.tile .emoji{font-size:22px}
+
+.tile b{
+display:block;
+margin:7px 0 3px;
+}
+
+.tile small{
+color:var(--muted);
+font-size:11px;
+}
+
+.disclaimer{
+text-align:center;
+color:#8292b1;
+font-size:11px;
+max-width:760px;
+margin:22px auto 48px;
+}
+
+.footer{
+border-top:1px solid #ffffff14;
+padding:28px 0 34px;
+text-align:center;
+}
+
+.footer-brand{
+font-size:17px;
+font-weight:900;
+letter-spacing:.8px;
+}
+
+.footer-brand span{color:var(--cyan)}
+
+.tagline{
+font-size:11px;
+color:var(--muted);
+}
+
+.founder{
+margin-top:17px;
+font-size:11px;
+color:#9eacc8;
+}
+
+.founder strong{
+display:block;
+color:#d6caff;
+font-size:15px;
+margin-top:3px;
+}
+
+.copyright{
+font-size:10px;
+color:#71809e;
+margin-top:14px;
+}
+
+/* Light theme */
+
+body.light{
+color-scheme:light;
+--bg:#f2f5ff;
+--text:#17213b;
+--muted:#5e6c87;
+--line:#d5def0;
+background:#f2f5ff;
+}
+
+body.light .solver-card,
+body.light .side-card,
+body.light .tile{
+background:#ffffff;
+}
+
+body.light .q{
+background:#f7f9ff;
+color:#17213b;
+}
+
+body.light .tab,
+body.light .chip,
+body.light .btn{
+background:#edf1fc;
+color:#263452;
+}
+
+body.light .result{background:#edfafa}
+
+body.light .steps{color:#34425f}
+
+@media(max-width:820px){
+.workspace{grid-template-columns:1fr}
+.side-card{display:block}
+}
+
+@media(max-width:560px){
+.shell{width:calc(100% - 22px)}
+.hero{padding:45px 0 26px}
+.solver-card{padding:15px}
+.tiles{grid-template-columns:1fr}
+.card-head{align-items:flex-start;flex-direction:column}
+.action-row .btn{flex:1}
+.status-pill{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<header class="topbar">
+
+<a class="brand" href="#top">
+
+<span class="brandmark">
+<svg viewBox="0 0 40 40" fill="none">
+<path d="M20 3.5 24.2 14l10.3 4.1-10.3 4.2L20 33l-4.2-10.7L5.5 18.1 15.8 14 20 3.5Z"
+stroke="#a997ff" stroke-width="2.1"/>
+<circle cx="20" cy="18.5" r="3.2" fill="#59e3ef"/>
+</svg>
+</span>
+
+<span>
+<span class="brandname">CYLO <span>MATH AI</span></span>
+<span class="brandtag">LEARN · EXPLORE · SOLVE</span>
+</span>
+
+</a>
+
+<div class="top-actions">
+<span class="status-pill">✦ SMART MATH SPACE</span>
+<button class="theme-btn" id="themeToggle">☼</button>
+</div>
+
+</header>
+
+<main id="top">
+
+<section class="hero">
+<div class="eyebrow">YOUR MATHEMATICS COMPANION</div>
+
+<h1>
+Every problem has<br>
+<span class="gradient">a path.</span>
+</h1>
+
+<p>
+From school mathematics to advanced university topics.
+Enter a question or upload a photo to explore a solution.
+</p>
+
+<div class="hero-note">
+✧ Clear steps · Smart tools · Learn at your own pace
+</div>
+</section>
+
+<div class="workspace">
+
+<section class="solver-card">
+
+<div class="card-head">
+<h2>✦ Solve a math problem</h2>
+<span class="secure-note">CYLO SOLVER WORKSPACE</span>
+</div>
+
+<div class="tabs">
+<button class="tab active" data-mode="general">General</button>
+<button class="tab" data-mode="algebra">Algebra</button>
+<button class="tab" data-mode="calculus">Calculus</button>
+<button class="tab" data-mode="matrix">Matrices</button>
+<button class="tab" data-mode="trig">Trigonometry</button>
+<button class="tab" data-mode="iit">IIT / Engineering</button>
+</div>
+
+<label class="field-label" for="question">
+Write your math problem
+</label>
+
+<textarea id="question" class="q"
+placeholder="Example: Solve 2*x + 5 = 15
+Or: integrate x^2*sin(x) with respect to x"></textarea>
+
+<div class="examples">
+<button class="chip" data-q="Solve 2*x + 5 = 15">Linear equation</button>
+<button class="chip" data-q="integrate x^2*sin(x) with respect to x">Integration</button>
+<button class="chip" data-q="differentiate x^3 + 2*x^2 - 5*x">Differentiation</button>
+<button class="chip" data-q="limit (sin(x))/x as x approaches 0">Limit</button>
+<button class="chip" data-q="eigenvalues of [[2,1],[1,2]]">Eigenvalues</button>
+</div>
+
+<div class="subhead">Or solve from a photo</div>
+
+<div class="upload-row">
+<label class="upload-btn" for="camera">📷 Take photo</label>
+<input hidden id="camera" type="file" accept="image/*" capture="environment">
+
+<label class="upload-btn" for="gallery">▧ Upload image</label>
+<input hidden id="gallery" type="file" accept="image/*">
+</div>
+
+<img id="preview" class="preview" alt="Math question preview">
+
+<div id="status" class="hint"></div>
+
+<div class="action-row">
+<button class="btn primary" id="solve">Solve with CYLO →</button>
+<button class="btn secondary" id="clear">Clear</button>
+</div>
+
+<div class="hint">
+Photo OCR may misread handwritten symbols.
+Check the extracted question before trusting the result.
+</div>
+
+<div id="result" class="result"></div>
+
+</section>
+
+<aside class="side-card">
+
+<h3 class="side-title">Explore mathematics</h3>
+
+<div class="feature">
+<span class="feature-icon">📐</span>
+<span><b>School mathematics</b>
+<small>Arithmetic, algebra, geometry and mensuration.</small></span>
+</div>
+
+<div class="feature">
+<span class="feature-icon">∫</span>
+<span><b>Advanced mathematics</b>
+<small>Calculus, limits, series, vectors and complex numbers.</small></span>
+</div>
+
+<div class="feature">
+<span class="feature-icon">⚙️</span>
+<span><b>Engineering & IIT</b>
+<small>Linear algebra, ODE, Laplace, Fourier and numerical methods.</small></span>
+</div>
+
+<div class="feature">
+<span class="feature-icon">📷</span>
+<span><b>Photo questions</b>
+<small>Upload a clear image and review the extracted text.</small></span>
+</div>
+
+<div class="side-tip">
+💡 <b>Learning tip</b><br>
+Try one example first, then change the numbers to practise the method.
+</div>
+
+</aside>
+</div>
+
+<section class="tiles">
+
+<div class="tile">
+<span class="emoji">📘</span>
+<span><b>Build your basics</b>
+<small>Strengthen core concepts one step at a time.</small></span>
+</div>
+
+<div class="tile">
+<span class="emoji">🧠</span>
+<span><b>Explore advanced ideas</b>
+<small>Discover patterns across higher mathematics.</small></span>
+</div>
+
+<div class="tile">
+<span class="emoji">🚀</span>
+<span><b>Keep improving</b>
+<small>Practise regularly and verify each result.</small></span>
+</div>
+
+</section>
+
+<p class="disclaimer">
+CYLO's symbolic math engine supports selected operations.
+Advanced word problems, proofs and diagrams may require additional AI services.
+Always verify important results.
+</p>
+
+</main>
+
+<footer class="footer">
+
+<div class="footer-brand">✦ CYLO <span>MATH AI</span></div>
+
+<div class="tagline">Every Problem Has a Path.</div>
+
+<div class="founder">
+FOUNDER &amp; OWNER
+<strong>Junaid Rahaman</strong>
+</div>
+
+<div class="copyright">
+© 2026 CYLO MATH AI. All Rights Reserved.
+</div>
+
+</footer>
+
+</div>
+
 <script>
-let photo=null,mode='general';const $=id=>document.getElementById(id);
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode});
-document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.q});
-['camera','gallery'].forEach(id=>$(id).onchange=e=>{photo=e.target.files[0];if(photo){$('preview').src=URL.createObjectURL(photo);$('preview').style.display='block';$('status').textContent='Photo selected. Press Solve with CYLO.'}});
-$('solve').onclick=async()=>{let q=$('question').value.trim();if(!q&&!photo){render('Input needed','Type a question or upload a photo.','');return} $('solve').disabled=true;$('solve').textContent='Solving…';try{let f=new FormData();f.append('question',q);f.append('mode',mode);if(photo)f.append('image',photo);let r=await fetch('/api/solve',{method:'POST',body:f});let d=await r.json();if(!r.ok)throw Error(d.error||'Solver service error');if(d.extracted_text){$('question').value=d.extracted_text;$('status').textContent='Text extracted from photo. Please check it.'}render(d.title||'Solution',d.answer||'No answer returned.',d.steps||'')}catch(e){render('Solver not connected',e.message+'\n\nStart the backend by following README.txt included in the project.','')}finally{$('solve').disabled=false;$('solve').textContent='Solve with CYLO →'}};
-function render(t,a,s){$('result').innerHTML='<h3></h3><div class="answer"></div><div class="steps"></div>';$('result').querySelector('h3').textContent=t;$('result').querySelector('.answer').textContent=a;$('result').querySelector('.steps').textContent=s;$('result').classList.add('show')}
-$('clear').onclick=()=>{$('question').value='';photo=null;$('preview').style.display='none';$('status').textContent='';$('result').classList.remove('show');['camera','gallery'].forEach(i=>$(i).value='')};
-</script></body></html>
+
+let photo=null;
+let mode='general';
+
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll('.tab').forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+b.classList.add('active');
+mode=b.dataset.mode;
+};
+});
+
+document.querySelectorAll('[data-q]').forEach(b=>{
+b.onclick=()=>{
+$('question').value=b.dataset.q;
+$('question').focus();
+};
+});
+
+['camera','gallery'].forEach(id=>{
+$(id).onchange=e=>{
+photo=e.target.files[0];
+
+if(photo){
+$('preview').src=URL.createObjectURL(photo);
+$('preview').style.display='block';
+$('status').textContent='Photo selected. Press Solve with CYLO.';
+}
+};
+});
+
+$('solve').onclick=async()=>{
+
+let q=$('question').value.trim();
+
+if(!q&&!photo){
+render('Input needed','Type a question or upload a photo.','');
+return;
+}
+
+$('solve').disabled=true;
+$('solve').textContent='Solving…';
+
+try{
+
+let f=new FormData();
+
+f.append('question',q);
+f.append('mode',mode);
+
+if(photo)f.append('image',photo);
+
+let r=await fetch('/api/solve',{
+method:'POST',
+body:f
+});
+
+let d=await r.json();
+
+if(!r.ok)throw Error(d.error||'Solver service error');
+
+if(d.extracted_text){
+$('question').value=d.extracted_text;
+$('status').textContent='Text extracted from photo. Please check it.';
+}
+
+render(d.title||'Solution',d.answer||'No answer returned.',d.steps||'');
+
+}catch(e){
+
+render(
+'Solver connection error',
+e.message,
+'Please check that the CYLO backend is running and try again.'
+);
+
+}finally{
+
+$('solve').disabled=false;
+$('solve').textContent='Solve with CYLO →';
+
+}
+
+};
+
+function render(t,a,s){
+
+$('result').innerHTML=
+'<h3></h3><div class="answer"></div><div class="steps"></div>';
+
+$('result').querySelector('h3').textContent=t;
+$('result').querySelector('.answer').textContent=a;
+$('result').querySelector('.steps').textContent=s;
+
+$('result').classList.add('show');
+
+}
+
+$('clear').onclick=()=>{
+
+$('question').value='';
+photo=null;
+
+$('preview').removeAttribute('src');
+$('preview').style.display='none';
+
+$('status').textContent='';
+$('result').classList.remove('show');
+
+['camera','gallery'].forEach(i=>$(i).value='');
+
+};
+
+$('themeToggle').onclick=()=>{
+
+document.body.classList.toggle('light');
+
+$('themeToggle').textContent=
+document.body.classList.contains('light')?'☾':'☼';
+
+};
+
+</script>
+
+</body>
+</html>
